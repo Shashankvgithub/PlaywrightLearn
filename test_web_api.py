@@ -25,6 +25,7 @@ def test_WebtoAPI(playwright:Playwright,browserInstance,test_user_credential):
     #Create an Order using API
     apiUtils = APIUtilities()
     orderID = apiUtils.CreateOrder(playwright,test_user_credential)
+    print(orderID)
 
     loginPage=LoginPage(browserInstance)
     dashboardPage=loginPage.login(userEmail,password)
@@ -32,13 +33,13 @@ def test_WebtoAPI(playwright:Playwright,browserInstance,test_user_credential):
     orderDetailsPage=orderHistoryPage.selectOrder(orderID)
     orderDetailsPage.verifyOrderMessage()
 
-def test_firstrun(browserInstance):
-    browserInstance.goto("https://google.com")
+# def test_firstrun(browserInstance):
+#     browserInstance.goto("https://google.com")
 
-# def test_GetApi(playwright:Playwright):
-#     apirequest=playwright.request.new_context(base_url="https://catfact.ninja")
-#     apires=apirequest.get("/fact")
-#     print(apires.json())
+# # def test_GetApi(playwright:Playwright):
+# #     apirequest=playwright.request.new_context(base_url="https://catfact.ninja")
+# #     apires=apirequest.get("/fact")
+# #     print(apires.json())
 
-def test_SecondRun(browserInstance):
-    browserInstance.goto("https://msn.com")
+# def test_SecondRun(browserInstance):
+#     browserInstance.goto("https://msn.com")

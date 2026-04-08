@@ -1,7 +1,7 @@
 from playwright.sync_api import Playwright
 
 # login_Payload={'userEmail':'rahulshetty@gmail.com','userPassword':'Iamking@000'}
-order_PayLoad={"orders":[{"country":"India","productOrderedId":"67a8dde5c0d3e6622a297cc8"}]}
+order_PayLoad={"orders":[{"country":"India","productOrderedId":"6960eac0c941646b7a8b3e68"}]}
 class APIUtilities:
 
     def LoginAPI(self,playwright:Playwright,test_user_credential):
@@ -17,4 +17,5 @@ class APIUtilities:
 
         createAPI=playwright.request.new_context(base_url="https://rahulshettyacademy.com")
         orderResponse=createAPI.post("/api/ecom/order/create-order",data=order_PayLoad,headers={"Authorization":f"{token}"})
+        # print(orderResponse.json())
         return orderResponse.json()["orders"][0]
